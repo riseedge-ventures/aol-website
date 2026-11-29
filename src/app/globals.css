@@ -558,40 +558,30 @@ a.aol-industrytag,.aol-industrytag--link{cursor:pointer}
 
 /* ---- from components/surfaces/ServiceCard.jsx ---- */
 .aol-servicecard{position:relative;display:flex;flex-direction:column;gap:.85rem;height:100%;min-width:0;
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);
+  /* One brand surface at every width, shared by home and the Services page. */
+  background:var(--gradient-navy);border:1px solid var(--navy-700);border-radius:var(--radius-lg);
   padding:1.6rem;text-decoration:none;overflow:hidden;
   transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out)}
 .aol-servicecard::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;
   background:var(--gradient-gold-rule);transform:scaleX(0);transform-origin:left;
   transition:transform var(--dur-slow) var(--ease-out)}
-.aol-servicecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--blue-200)}
+.aol-servicecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--blue-300)}
+.aol-servicecard:focus-visible{outline:3px solid var(--blue-500);outline-offset:4px}
 .aol-servicecard:hover::before{transform:scaleX(1)}
 .aol-servicecard__ico{display:inline-flex;align-items:center;justify-content:center;
   width:52px;height:52px;border-radius:var(--radius-md);flex:0 0 auto;
-  background:var(--slate-50);color:var(--navy-800);border:1px solid var(--border-hair);
+  background:rgba(14,94,199,.2);color:var(--blue-200);border:1px solid rgba(134,174,240,.28);
   transition:background var(--dur) var(--ease-out),color var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out)}
 .aol-servicecard:hover .aol-servicecard__ico{background:var(--brand-primary);color:#fff;border-color:var(--brand-primary)}
 .aol-servicecard__title{font-family:var(--font-sans);font-weight:var(--weight-bold);
-  font-size:var(--text-lg);color:var(--navy-900);line-height:1.25;letter-spacing:.002em;overflow-wrap:anywhere}
-.aol-servicecard__desc{font-size:var(--text-base);color:var(--text-muted);line-height:var(--leading-normal);margin:0;flex:1}
+  font-size:var(--text-lg);color:#fff;line-height:1.25;letter-spacing:.002em;overflow-wrap:anywhere}
+.aol-servicecard__desc{font-size:var(--text-base);color:#C0CEE0;line-height:var(--leading-normal);margin:0;flex:1}
+.aol-servicecard__desc strong{color:var(--text-on-navy)}
 .aol-servicecard__link{display:inline-flex;align-items:center;gap:.4rem;margin-top:.2rem;
   font-family:var(--font-sans);font-weight:var(--weight-semibold);font-size:var(--text-sm);
-  color:var(--brand-primary);opacity:1;transform:translateX(0);
+  color:var(--blue-200);opacity:1;transform:translateX(0);
   transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out)}
 .aol-servicecard:hover .aol-servicecard__link{opacity:1;transform:translateX(0)}
-
-/* Only the four owner-selected services use the navy treatment, at every width. */
-.aol-servicecard:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 4px; }
-.aol-servicecard--navy { background: var(--gradient-navy); border-color: var(--navy-700); }
-.aol-servicecard--navy:hover { border-color: var(--blue-300); }
-.aol-servicecard--navy .aol-servicecard__ico {
-  background: rgba(14,94,199,.2); color: var(--blue-200); border-color: rgba(134,174,240,.28);
-}
-.aol-servicecard--navy:hover .aol-servicecard__ico { background: var(--brand-primary); color: #fff; border-color: var(--brand-primary); }
-.aol-servicecard--navy .aol-servicecard__title { color: #fff; }
-.aol-servicecard--navy .aol-servicecard__desc { color: #C0CEE0; }
-.aol-servicecard--navy .aol-servicecard__desc strong { color: var(--text-on-navy); }
-.aol-servicecard--navy .aol-servicecard__link { color: var(--blue-200); }
 
 /* ---- from components/surfaces/ProcessStep.jsx ---- */
 .aol-processstep{position:relative;display:flex;flex-direction:column;gap:.9rem}
