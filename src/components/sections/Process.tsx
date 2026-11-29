@@ -12,12 +12,13 @@ const STEPS: Array<[number, IconName, string, string]> = [
 
 export function Process() {
   return (
-    <section id="process" className="section section--white" aria-labelledby="process-heading">
+    <section id="process" className="section section--signature" aria-labelledby="process-heading">
       <div className="container">
         <Reveal className="section__head section__head--center">
           <SectionHeading
             id="process-heading"
             align="center"
+            tone="onDark"
             eyebrow={words(30, 0)}
             title={words(30, 1)}
           />

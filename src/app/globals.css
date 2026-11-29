@@ -957,6 +957,67 @@ a.aol-industrytag,.aol-industrytag--link{cursor:pointer}
 .ctaband__cta { display: flex; flex-direction: column; flex-wrap: nowrap; gap: .7rem; justify-content: center; width: 100%; max-width: 420px; }
 .ctaband__cta .aol-btn { width: 100%; justify-content: center; }
 
+/* Signature AOL surfaces: reuse the enquiry band's established navy palette. */
+.section--signature {
+  position: relative;
+  isolation: isolate;
+  background: var(--gradient-navy);
+  color: var(--text-on-navy);
+}
+.section--signature::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(#000, transparent 80%);
+}
+.section--signature .aol-secheading__lead { color: #C0CEE0; }
+.section--signature .aol-eyebrow--onDark { color: var(--blue-200); }
+.section--signature .aol-featurecard {
+  background: rgba(255,255,255,.055);
+  border-color: rgba(189,211,247,.19);
+  box-shadow: none;
+}
+.section--signature .aol-featurecard:hover {
+  background: rgba(255,255,255,.085);
+  border-color: rgba(189,211,247,.36);
+}
+.section--signature .aol-featurecard__title,
+.section--signature .aol-processstep__title { color: #fff; }
+.section--signature .aol-featurecard__desc,
+.section--signature .aol-processstep__desc { color: #C0CEE0; }
+.section--signature .aol-featurecard__ico,
+.section--signature .aol-processstep__num {
+  background: rgba(14,94,199,.2); color: var(--blue-200);
+  border: 1px solid rgba(134,174,240,.28); box-shadow: none;
+}
+.section--signature .aol-processstep__num .aol-icon,
+.section--signature .aol-processstep__kicker { color: var(--blue-200); }
+.section--signature .aol-processstep {
+  height: 100%; padding: clamp(1.25rem, 3vw, 2rem);
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(189,211,247,.19); border-radius: var(--radius-lg);
+}
+.section--signature .process__grid { gap: 1.25rem; }
+.section--signature .process__grid > li > .reveal { height: 100%; }
+.section--brand-tint { background: linear-gradient(180deg, var(--blue-50), var(--paper)); }
+.section--brand-tint .trust-item { border-top: 2px solid var(--blue-600); }
+
+@media (max-width: 679px) {
+  .ctaband {
+    padding: 2rem 1.25rem; border-radius: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .ctaband__inner { gap: 1.25rem; align-items: stretch; }
+  .ctaband__title { font-size: clamp(1.875rem, 7vw, 2rem); margin-inline: auto; text-wrap: balance; }
+  .ctaband__lead { font-size: 1.0625rem; line-height: 1.65; text-align: left; color: #C0CEE0; }
+  .ctaband__cta { flex-direction: column; width: 100%; max-width: none; gap: .75rem; }
+  .ctaband__cta .aol-btn {
+    width: 100%; min-height: 50px; padding: .85rem 1rem;
+    white-space: normal; font-size: 1rem; line-height: 1.4;
+  }
+}
+
 /* ---- Footer ---- */
 .ftr { background: var(--navy-950); color: var(--text-on-navy-muted); padding-top: clamp(3rem, 6vw, 4.5rem); }
 .ftr__grid { display: grid; grid-template-columns: 1fr; gap: 2.25rem; padding-bottom: 2.5rem; }
@@ -1192,7 +1253,7 @@ body.aol-modal-open {
 /* ---- Mobile action bar (phone-first contact strip) ---- */
 .mab {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 65;
-  padding: .55rem .7rem max(.55rem, env(safe-area-inset-bottom));
+  padding: .5rem max(.65rem, env(safe-area-inset-right)) calc(.5rem + env(safe-area-inset-bottom)) max(.65rem, env(safe-area-inset-left));
   background: rgba(255,255,255,.92); backdrop-filter: saturate(180%) blur(14px);
   border-top: 1px solid var(--border); box-shadow: 0 -10px 30px -18px rgba(11,31,60,.35);
 }
@@ -1204,7 +1265,7 @@ body.aol-modal-open {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
   min-height: 44px; border-radius: var(--radius-sm); border: 1px solid var(--border);
   background: #fff; color: var(--navy-900); font-family: var(--font-sans); font-weight: 700;
-  font-size: var(--text-sm); text-decoration: none; cursor: pointer;
+  font-size: var(--text-caption); text-decoration: none; cursor: pointer;
   box-shadow: var(--shadow-xs); transition: background var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
 }
 .mab__action:hover { background: var(--slate-50); }
