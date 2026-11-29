@@ -12,7 +12,7 @@ const TRUST_POINTS: Array<[IconName, string, string]> = [
 
 export function WhyTrust() {
   return (
-    <section id="why-trust" className="section section--white hairline-top" aria-labelledby="trust-heading">
+    <section id="why-trust" className="section section--brand-tint hairline-top" aria-labelledby="trust-heading">
       <div className="container">
         <Reveal className="section__head section__head--center">
           <SectionHeading

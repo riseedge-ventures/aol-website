@@ -13,12 +13,13 @@ const WHY_ITEMS: Array<[IconName, string, string]> = [
 
 export function WhyChoose() {
   return (
-    <section id="why" className="section section--paper2" aria-labelledby="why-heading">
+    <section id="why" className="section section--signature" aria-labelledby="why-heading">
       <div className="container">
         <Reveal className="section__head section__head--center">
           <SectionHeading
             id="why-heading"
             align="center"
+            tone="onDark"
             eyebrow={words(4, 0)}
             title={words(4, 1)}
             lead={words(4, 2)}
