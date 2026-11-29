@@ -2,14 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 
-// Owner-selected emphasis, shared by the homepage and service listings.
-const NAVY_SERVICE_PATHS = new Set([
-  "/services/tax-services/",
-  "/services/financial-statements/",
-  "/services/cash-flow-management/",
-  "/services/accounting-training/",
-]);
-
 export interface ServiceCardProps {
   icon?: IconName;
   title: ReactNode;
@@ -33,7 +25,7 @@ export function ServiceCard({
   titleOnly = false,
 }: ServiceCardProps) {
   const body = description || children;
-  const cls = `aol-servicecard ${href && NAVY_SERVICE_PATHS.has(href) ? "aol-servicecard--navy" : ""} ${titleOnly ? "aol-servicecard--titleOnly" : ""} ${className}`.trim();
+  const cls = `aol-servicecard ${titleOnly ? "aol-servicecard--titleOnly" : ""} ${className}`.trim();
   const inner = (
     <>
       <span className="aol-servicecard__ico" aria-hidden="true">
