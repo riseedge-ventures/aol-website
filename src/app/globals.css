@@ -1399,3 +1399,22 @@ body:has(.modal.open) .mab { visibility: hidden; pointer-events: none; }
   .hdr .hdr__portal-text { display: inline; }
 }
 
+
+/* ---- Client reviews (Google) ---- */
+.reviews-grid { display: grid; grid-template-columns: 1fr; gap: 1.15rem; }
+.review { display: flex; }
+.review__fig { display: flex; flex-direction: column; gap: .85rem; width: 100%; margin: 0;
+  background: rgba(255,255,255,.04); border: 1px solid var(--navy-700); border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 1.75rem); }
+.review__stars { display: inline-flex; gap: .15rem; }
+.review__star { fill: var(--navy-600); }
+.review__star--on { fill: var(--gold-400); }
+.review__title { font-family: var(--font-sans); font-weight: 700; font-size: var(--text-base); color: #fff; }
+.review__quote { margin: 0; flex: 1 1 auto; }
+.review__quote p { font-size: var(--text-base); line-height: var(--leading-normal); color: var(--text-on-navy); }
+.review__by { display: flex; flex-direction: column; gap: .15rem; padding-top: .85rem;
+  border-top: 1px solid var(--navy-700); }
+.review__by b { color: #fff; font-weight: 700; }
+.review__by span { font-size: var(--text-sm); color: var(--text-on-navy-muted); }
+.reviews-more { display: flex; justify-content: center; margin-top: clamp(1.75rem, 4vw, 2.5rem); }
+@media (min-width: 760px) { .reviews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
